@@ -22,6 +22,8 @@ from datetime import datetime
 from re import Pattern
 from typing import Any, Optional
 
+from sqlalchemy.dialects.mssql import ROWVERSION
+
 from flask_babel import gettext as __
 from sqlalchemy import types
 from sqlalchemy.dialects.mssql.base import SMALLDATETIME
@@ -119,6 +121,16 @@ class MssqlEngineSpec(BaseEngineSpec):
 
     column_type_mappings = (
         (
+        re.compile(r"^(?:timestamp|rowversion)\b", re.IGNORECASE),
+        ROWVERSION(),
+        GenericDataType.STRING,
+        ),
+        (
+        re.compile(r"^(?:timestamp|rowversion)\b", re.IGNORECASE),
+        types.LargeBinary(8),
+        GenericDataType.STRING,
+        ),
+        ( 
             re.compile(r"^smalldatetime.*", re.IGNORECASE),
             SMALLDATETIME(),
             GenericDataType.TEMPORAL,

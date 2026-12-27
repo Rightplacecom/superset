@@ -48,6 +48,8 @@ from tests.unit_tests.fixtures.common import dttm  # noqa: F401
         ("NVARCHAR(10)", UnicodeText, None, GenericDataType.STRING, False),
         ("NTEXT", UnicodeText, None, GenericDataType.STRING, False),
         ("uniqueidentifier", GUID, None, GenericDataType.STRING, False),
+        ("timestamp", mssql.ROWVERSION, None, GenericDataType.STRING, False),
+        ("rowversion", mssql.ROWVERSION, None, GenericDataType.STRING, False),
     ],
 )
 def test_get_column_spec(

@@ -421,7 +421,7 @@ class BaseEngineSpec:  # pylint: disable=too-many-public-methods
         ),
         (
             re.compile(r"^real", re.IGNORECASE),
-            types.REAL,
+            types.REAL(),
             GenericDataType.NUMERIC,
         ),
         (
